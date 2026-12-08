@@ -20,23 +20,21 @@ docker run -d ^
     --port 8080 ^
     --model "%MODEL%" ^
     --jinja ^
+    --reasoning-effort xhigh ^
     --ctx-size 512000 ^
-    --override-kv qwen35.context_length=int:512000 ^
-    --yarn-orig-ctx 262144 ^
-    --rope-scale 4 ^
-    --rope-scaling yarn ^
+    --flash-attn on ^
     --cache-type-k q4_0 ^
     --cache-type-v q4_0 ^
-    --flash-attn on ^
+    --n-gpu-layers 99 ^
+    --n-cpu-moe 40 ^
     --spec-type draft-mtp ^
-    --spec-draft-n-max 2 ^
+    --spec-draft-n-max 3 ^
     --parallel 1 ^
     --batch-size 128 ^
     --ubatch-size 64 ^
     --fit on ^
-    --fit-target 256 ^
+    --fit-target 512 ^
     --load-mode mmap ^
-    --no-repack ^
     --metrics
 
 if %errorlevel% equ 0 (

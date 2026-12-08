@@ -6,8 +6,6 @@ call env.bat
 echo Starting %CONTAINER_NAME%...
 echo   Model: %MODEL%
 
-set "MODEL=/models/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf"
-
 docker run -d ^
     --gpus all ^
     --env NVIDIA_VISIBLE_DEVICES=all ^
@@ -22,16 +20,18 @@ docker run -d ^
     --port 8080 ^
     --model "%MODEL%" ^
     --jinja ^
+    --reasoning-effort xhigh ^
+    --ctx-size 215000 ^
     --flash-attn on ^
     --cache-type-k q4_0 ^
     --cache-type-v q4_0 ^
-    --swa-full ^
+    --n-gpu-layers 99 ^
+    --n-cpu-moe 40 ^
     --spec-type draft-mtp ^
-    --spec-draft-n-max 2 ^
+    --spec-draft-n-max 3 ^
     --parallel 1 ^
     --batch-size 256 ^
     --ubatch-size 128 ^
-    --n-gpu-layers auto ^
     --fit on ^
     --fit-target 512 ^
     --load-mode mmap ^
