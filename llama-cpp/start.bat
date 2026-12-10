@@ -19,6 +19,8 @@ docker run -d ^
     %IMAGE% ^
     --port 8080 ^
     --model "%MODEL%" ^
+    --mmproj "%MMPROJ%" ^
+    --no-mmproj-offload ^
     --jinja ^
     --reasoning-effort xhigh ^
     --ctx-size 215000 ^
@@ -32,8 +34,7 @@ docker run -d ^
     --parallel 1 ^
     --batch-size 256 ^
     --ubatch-size 128 ^
-    --fit on ^
-    --fit-target 512 ^
+    --fit off ^
     --load-mode mmap ^
     --metrics
 

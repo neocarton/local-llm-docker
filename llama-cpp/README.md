@@ -65,6 +65,11 @@ To run the project, follow these steps:
 - **Cause**: Often due to out of resource.
 - **Solution**: Control GPU, VRAM, CPU, RAM usages in 80% by changing context size, GPU layers, CPU threads.
 
+### Vision / long-context memory resets (Qwen4-35B-A3B)
+- **Issue**: Host freezes or reboots after enabling `--mmproj`, or in the 512K/1M context modes.
+- **Cause**: mmproj GPU-offload adds ~1.2 GB VRAM; `--fit` is a no-op with explicit parameters; 1M ctx exceeds 8 GB VRAM.
+- **Docs**: `docs/troubleshooting_vision-memory.md`, `docs/troubleshooting_context-memory-budget.md`.
+
 ### RooCode Loops (?)
 
 - **Issue**: RooCode loops and not moving forward.
