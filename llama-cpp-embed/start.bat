@@ -6,7 +6,7 @@ call env.bat
 echo Starting %CONTAINER_NAME%...
 echo   Model: %MODEL%
 
-docker run -d ^
+docker run ^
     --volume "%MODELS_DIR%:/models:ro" ^
     --publish %HOST_PORT%:8081 ^
     --rm ^

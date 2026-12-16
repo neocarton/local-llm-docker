@@ -5,7 +5,7 @@ call env.bat
 
 echo Starting %CONTAINER_NAME%...
 
-docker run -d ^
+docker run ^
     --gpus all ^
     --env OLLAMA_KEEP_ALIVE=-1 ^
     --env OLLAMA_API_KEY=%OLLAMA_API_KEY% ^

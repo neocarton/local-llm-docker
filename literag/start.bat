@@ -7,7 +7,7 @@ echo Starting %CONTAINER_NAME%...
 
 mkdir "%DATA_DIR%"
 
-docker run -d ^
+docker run ^
     --env WORKING_DIR="/app/data/rag_storage" ^
     --env INPUT_DIR="/app/data/inputs" ^
     --env PROMPT_DIR="/app/data/prompts" ^

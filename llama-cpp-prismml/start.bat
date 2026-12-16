@@ -6,7 +6,7 @@ call env.bat
 echo Starting %CONTAINER_NAME%...
 echo   Model: %MODEL%
 
-docker run -d ^
+docker run ^
     --gpus all ^
     --env NVIDIA_VISIBLE_DEVICES=all ^
     --volume "%MODELS_DIR%:/models:ro" ^

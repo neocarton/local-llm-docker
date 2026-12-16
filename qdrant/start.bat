@@ -5,7 +5,7 @@ call env.bat
 
 echo Starting %CONTAINER_NAME%...
 
-docker run -d ^
+docker run ^
     --env RUN_MODE=production ^
     --volume %VOLUME_NAME%:/qdrant/storage ^
     --publish %HOST_PORT%:6333 ^

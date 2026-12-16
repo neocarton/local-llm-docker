@@ -5,7 +5,7 @@ call env.bat
 
 echo Starting %CONTAINER_NAME%...
 
-docker run -d ^
+docker run ^
     --env SEARXNG_SECRET=%SEARXNG_SECRET% ^
     --volume "%CONFIG_DIR%:/etc/searxng/:Z" ^
     --volume "%CACHE_DIR%:/var/cache/searxng/" ^

@@ -6,7 +6,7 @@ call env.bat
 echo Starting %CONTAINER_NAME%...
 echo   Model: %MODEL%
 
-docker run -d ^
+docker run ^
     --gpus all ^
     --env NVIDIA_VISIBLE_DEVICES=all ^
     --env GGML_CUDA_DISABLE_GRAPHS=1 ^
@@ -19,8 +19,6 @@ docker run -d ^
     %IMAGE% ^
     --port 8080 ^
     --model "%MODEL%" ^
-    --mmproj "%MMPROJ%" ^
-    --no-mmproj-offload ^
     --jinja ^
     --reasoning-effort xhigh ^
     --ctx-size 512000 ^
@@ -34,7 +32,8 @@ docker run -d ^
     --parallel 1 ^
     --batch-size 128 ^
     --ubatch-size 64 ^
-    --fit off ^
+    --fit on ^
+    --fit-target 512 ^
     --load-mode mmap ^
     --metrics
 
