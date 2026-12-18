@@ -34,7 +34,8 @@ docker run ^
     --parallel 1 ^
     --batch-size 128 ^
     --ubatch-size 64 ^
-    --fit off ^
+    --fit on ^
+    --fit-target 512 ^
     --load-mode mmap ^
     --metrics
 
