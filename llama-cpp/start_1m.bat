@@ -27,7 +27,6 @@ docker run ^
     --flash-attn on ^
     --cache-type-k q4_0 ^
     --cache-type-v q4_0 ^
-    --n-gpu-layers 99 ^
     --n-cpu-moe 40 ^
     --spec-type draft-mtp ^
     --spec-draft-n-max 3 ^
