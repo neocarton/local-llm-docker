@@ -27,14 +27,15 @@ docker run ^
     --flash-attn on ^
     --cache-type-k q4_0 ^
     --cache-type-v q4_0 ^
-    --n-cpu-moe 40 ^
     --spec-type draft-mtp ^
     --spec-draft-n-max 3 ^
     --parallel 1 ^
     --batch-size 128 ^
     --ubatch-size 64 ^
+    --mtmd-batch-max-tokens 1024 ^
+    --image-min-tokens 1024 ^
     --fit on ^
-    --fit-target 512 ^
+    --fit-target 1024 ^
     --load-mode mmap ^
     --metrics
 
