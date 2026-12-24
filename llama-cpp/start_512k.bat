@@ -35,7 +35,7 @@ docker run ^
     --mtmd-batch-max-tokens 1024 ^
     --image-min-tokens 1024 ^
     --fit on ^
-    --fit-target 1024 ^
+    --fit-target 512 ^
     --load-mode mmap ^
     --metrics
 
